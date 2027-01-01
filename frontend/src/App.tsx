@@ -1,27 +1,41 @@
 
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from 'react-router-dom'
+
+import DashboardLayout from './layouts/DashboardLayout'
+import Overview from './pages/Overview'
+
 function App() {
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center">
-      <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+    <BrowserRouter>
+      <Routes>
 
-        <h1 className="text-5xl font-bold text-teal-800">
-          CRA
-        </h1>
+        <Route element={<DashboardLayout />}>
 
-        <h2 className="text-2xl font-semibold text-slate-800 mt-4">
-          Customer & Market Intelligence
-        </h2>
+          <Route index element={<Overview />} />
 
-        <p className="text-slate-500 mt-3">
-          Climate Risk Advisory Dashboard
-        </p>
+          <Route
+            path="*"
+            element={
+              <div className="bg-white rounded-xl border border-slate-200 p-8">
+                <h2 className="text-xl font-semibold text-[#123E49]">
+                  Dashboard Under Development
+                </h2>
 
-        <div className="mt-6 bg-teal-700 text-white px-6 py-3 rounded-lg">
-          Frontend Setup Successful
-        </div>
+                <p className="text-slate-500 mt-2">
+                  This analytical module will be available soon.
+                </p>
+              </div>
+            }
+          />
 
-      </div>
-    </div>
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
   )
 }
 
