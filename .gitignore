@@ -19,3 +19,17 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+
+# Node.js logs
+npm-debug.log*
